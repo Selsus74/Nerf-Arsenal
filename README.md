@@ -4,8 +4,7 @@ A Web-App to keep track of your Foamblaster Arsenal.
 My Collection got so big, I can't keep track of all blasters I have. So i started to keep track of it in an excel list.
 It's a pain to manage and keep synced tho. So I decided to make this after I found nothing fitting my needs.
 
-Stack: **Fastify** + **`@fastify/websocket`** + **Prisma** (PostgreSQL)
-+ **EJS**.
+Stack: **Fastify** + **`@fastify/websocket`** + **Prisma** (PostgreSQL) + **EJS**.
 
 ## Start locally with Docker
 
