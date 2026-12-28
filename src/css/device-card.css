@@ -1,0 +1,104 @@
+.device-card {
+    background: var(--surface);
+    border: 2px solid var(--border-surface);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    h3 {
+        margin: 0 0 0.25rem;
+    }
+
+    .enabled-header {
+        color: var(--text);
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0px;
+    }
+}
+
+.device-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.is-enabled {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 500px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0rem;
+    margin-bottom: 0.75rem;
+
+    &.true {
+        background: var(--bg-on);
+        color: var(--on);
+    }
+
+    &.false {
+        background: var(--bg-off);
+        color: var(--off);
+    }
+}
+
+.toggle-device-btn {
+    border: 1px solid var(--border-surface);
+}
+
+.btn-edit-device {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    padding: 0;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+
+    .tooltip {
+        position: absolute;
+        bottom: 120%;
+        right: 0;
+        background: var(--tooltip-bg);
+        color: var(--text);
+        font-size: 12px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.15s ease;
+    }
+
+    &:hover .tooltip {
+        opacity: 1;
+    }
+}
+
+.edit-device-icon {
+    flex: 1;
+    width: 75%;
+    height: 75%;
+    color: var(--bg);
+    transform-box: fill-box;
+    transform-origin: center;
+
+    &:hover {
+        animation: rotate-settings-cog 1s linear infinite;
+    }
+}
+
+@keyframes rotate-settings-cog {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}

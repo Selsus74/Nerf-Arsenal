@@ -1,0 +1,7 @@
+.env
+node_modules/
+
+src/public/css/
+src/public/js/
+
+testing/

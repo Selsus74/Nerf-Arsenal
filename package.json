@@ -1,0 +1,55 @@
+{
+  "name": "nerf-arsenal",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "npm-run-all --parallel dev:server dev:css dev:js",
+    "dev:server": "node --watch src/app.js",
+    "dev:css": "esbuild src/css/main.css --bundle --outfile=src/public/css/bundle.css --watch",
+    "dev:js": "esbuild src/js/pages/*.js --bundle --outdir=src/public/js/pages --watch",
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "esbuild src/css/main.css --bundle --outfile=src/public/css/bundle.css",
+    "build:js": "esbuild src/js/pages/*.js --bundle --outdir=src/public/js/pages",
+    "contract:emit": "prisma contract emit",
+    "db:init": "prisma contract emit && prisma db init",
+    "db:push": "prisma contract emit && prisma db update"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^10.0.1",
+    "@fastify/formbody": "^8.x",
+    "@fastify/static": "^10.1.0",
+    "@fastify/view": "^10.x",
+    "@fastify/websocket": "^11.x",
+    "@prisma/orm-family-sql": "^8.0.1",
+    "@prisma/orm-framework": "^8.0.1",
+    "@prisma/orm-postgres": "^8.0.1",
+    "@prisma/orm-target-postgres": "^8.0.1",
+    "@prisma/orm-toolchain": "^8.0.1",
+    "@types/pg": "^8.23.1",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.6.1",
+    "ejs": "^6.0.1",
+    "fastify": "^5.x",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.23.1",
+    "sortablejs": "^1.15.7",
+    "temporal-polyfill": "^1.0.9"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1",
+    "npm-run-all2": "^9.0.2",
+    "prisma": "^8.0.1"
+  },
+  "overrides": {
+    "find-my-way": "9.7.0",
+    "valibot": "1.4.2"
+  },
+  "allowScripts": {
+    "prisma": true,
+    "@prisma/engines": true,
+    "@prisma/client": true,
+    "esbuild": true
+  }
+}
