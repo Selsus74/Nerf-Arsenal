@@ -18,7 +18,7 @@
         <div class="page-header">
             <h1>Blaster</h1>
                 <button type="button" class="btn-add" id="add-device-btn" aria-label="Gerät hinzufügen">
-                    <span class="tooltip">Blaster hinzufügen</span>
+                    <span class="tooltip">Add Blaster</span>
                     <svg class="add-device-icon"
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 640 640">
@@ -28,7 +28,7 @@
         </div>
         <div class="grid" id="device-grid">
             <% if (0 === 0) { %>
-                <p>Keine Blaster vorhanden.</p>
+                <p>Blasters are empty</p>
             <% } else { %>
                 <% devices.forEach(device => { %>
                     <div class="device-card"

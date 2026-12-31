@@ -23,7 +23,8 @@ model Blaster {
   series        String    @default("none") 
   subseries     String    @default("none")
   colorway      String    @default("none")
+  isModded      Boolean   @default(false)
   updatedAt     DateTime  @updatedAt
 
-  @@map("devices")
+  @@map("blasters")
 }

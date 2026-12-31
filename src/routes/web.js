@@ -193,9 +193,11 @@ export default async function webRoutes(fastify) {
 	fastify.post('/users/add', { preHandler: requireAdmin }, async (request, reply) => {
 		const excludeId = request.headers['x-client-id'] || null;
 		const { username, password, is_admin } = request.body ?? {};
-		const existing = await database.user.findUnique({ where: { username } });
+		const existing = await database.orm.public.User.where({ username }).first();
 		if (existing) {
-			const users = await database.user.findMany();
+			const users = await database.orm.public.User
+    			.select("id", "username", "isAdmin")
+    			.all();
 			reply.code(400);
 			return reply.view('users.ejs', {
 				users,
@@ -203,12 +205,10 @@ export default async function webRoutes(fastify) {
 				error: 'Benutzer existiert bereits',
 			});
 		}
-		await database.user.create({
-			data: {
-				username,
-				hashedPassword: await hashPassword(password),
-				isAdmin: is_admin === 'on' || is_admin === true,
-			},
+		await database.orm.public.User.create({
+    		username,
+    		hashedPassword: await hashPassword(password),
+    		isAdmin: is_admin === true,
 		});
 
 		//---broadcast to users admin panel---
@@ -221,14 +221,9 @@ export default async function webRoutes(fastify) {
 	fastify.post('/users/password/change', { preHandler: requireAdmin }, async (request, reply) => {
 		const hashedPassword = await hashPassword(request.body.newPassword);
 
-		await database.user.update({
-				where: {
-						id: Number(request.body.id)
-				},
-				data: {
-						hashedPassword
-				}
-		});
+		await database.orm.public.User
+    		.where({ id: Number(request.body.id) })
+    		.updateFirst({ hashedPassword });
 
 		return reply.redirect('/users');
 	});
@@ -239,9 +234,10 @@ export default async function webRoutes(fastify) {
 		const id = Number(request.body.id);
 		if (id === request.user.id) {
 			reply.code(400);
-			return { detail: 'Du kannst dich nicht selbst löschen' };
+			return { detail: 'You can\'t delete the active user!' };
 		}
-		await database.user.delete({ where: { id } }).catch(() => {});
+
+		await database.orm.public.User.where({ id }).deleteFirst();
 
 		//---broadcast to users admin panel---
 		manager.broadcastToUsers({ "type": "updateUsers" }, excludeId);

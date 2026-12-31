@@ -8,7 +8,7 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Benutzer – Smarthome</title>
+    <title>User - Nerf-Arsenal</title>
     <link rel="stylesheet" href="/static/css/bundle.css">
     <script src="/static/js/pages/users.js" defer></script>
 </head>
@@ -16,9 +16,9 @@
     <%- include('partials/nav', { user }) %>
     <main class="container">
         <div class="page-header">
-            <h1>Benutzerverwaltung</h1>
+            <h1>Usermanagement</h1>
                 <button type="button" class="btn-add" id="add-user-btn" aria-label="Benutzer hinzufügen">
-                    <span class="tooltip">Benutzer hinzufügen</span>
+                    <span class="tooltip">Add User</span>
                         <svg class="add-user-icon"
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 640 640">
@@ -32,16 +32,16 @@
         <table class="user-table">
             <thead>
                 <tr>
-                    <th>Benutzername</th>
+                    <th>Username</th>
                     <th>Admin</th>
-                    <th>Aktionen</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
                 <% users.forEach(u => { %>
                     <tr>
                         <td><%= u.username %></td>
-                        <td><%= u.isAdmin ? 'Ja' : 'Nein' %></td>
+                        <td><%= u.isAdmin ? 'Yes' : 'No' %></td>
                         <td>
                             <div class="button-row">
                                 <button
@@ -49,7 +49,7 @@
                                     class="change-password-btn"
                                     data-user-id="<%= u.id %>"
                                     data-username="<%= u.username %>">
-                                    Passwort ändern
+                                    Change Password
                                 </button>
                                 <% if (u.id !== user.id) { %>
                                     <form>
@@ -58,7 +58,7 @@
                                             name="delete-user-btn"
                                             class="danger"
                                             data-dltuserid="<%= u.id %>">
-                                            Löschen
+                                            Delete
                                         </button>
                                     </form>
                                 <% } else { %>
@@ -69,8 +69,8 @@
                                             class="dlt-user-btn-deact"
                                             aria-label="delete-user-btn-deact"
                                             data-dltuserid="<%= u.id %>">
-                                            <span class="tooltip">Aktiver Benutzer kann nicht gelöscht werden</span>
-                                            Löschen
+                                            <span class="tooltip">Can not delete active user</span>
+                                            Delete
                                         </button>
                                     </form>
                                 <% } %>
