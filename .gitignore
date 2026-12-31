@@ -4,4 +4,6 @@ node_modules/
 src/public/css/
 src/public/js/
 
+nerf-arsenal.code-workspace
+
 testing/
