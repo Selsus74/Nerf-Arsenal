@@ -1,7 +1,7 @@
 // src/js/pages/users.js
-import '../users-add-dialog.js'
-import '../users-delete';
-import '../users-change-password-dialog.js';
-import '../users-live-update.js'
+import '../users/users-add-dialog.js'
+import '../users/users-delete';
+import '../users/users-change-password-dialog.js';
+import '../users/users-live-update.js'
 
 import '../navbar.js';
