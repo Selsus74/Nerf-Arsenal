@@ -1,34 +1,43 @@
-/* src/js/dashboard-device-add.js */
+/* src/js/dashboard/dashboard-blaster-add.js */
 
-//---script open and close add device modal---
+//---script open and close add blaster modal---
 /** @type {HTMLDialogElement} */
-const addDeviceDialog = document.getElementById('add-device-dialog');
-const addDeviceDialogForm = document.getElementById('add-device-form');
-const addDeviceBtn = document.getElementById('add-device-btn');
-const addDeviceCancelBtn = document.getElementById('add-device-cancel-btn');
+const addBlasterDialog = document.getElementById('add-blaster-dialog');
+const addBlasterDialogForm = document.getElementById('add-blaster-form');
+const addBlasterBtn = document.getElementById('add-blaster-btn');
+const addBlasterCancelBtn = document.getElementById('add-blaster-cancel-btn');
 
-function openDeviceAddDialog() {
-    addDeviceDialog.showModal();
+function openBlasterAddDialog() {
+    addBlasterDialog.showModal();
 }
 
-function closeDeviceAddDialog() {
-    addDeviceDialog.close();
-    addDeviceDialogForm.name.value = '';
-    addDeviceDialogForm.room.value = '';
-    addDeviceDialogForm.type.value = '';
+function closeBlasterAddDialog() {
+    addBlasterDialog.close();
+    addBlasterDialogForm.manufacturer.value = '';
+    addBlasterDialogForm.name.value = '';
+    addBlasterDialogForm.series.value = '';
+    addBlasterDialogForm.subseries.value = '';
+    addBlasterDialogForm.colorway.value = '';
+    addBlasterDialogForm.is_modded.checked = false;
+    addBlasterDialogForm.comment.value = '';
 }
 
-addDeviceBtn.addEventListener('click', openDeviceAddDialog);
+addBlasterBtn.addEventListener('click', openBlasterAddDialog);
 
 
-addDeviceDialog.addEventListener('submit', async (e) => {
+addBlasterDialog.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = {
-        name: addDeviceDialogForm.name.value,
-        room: addDeviceDialogForm.room.value,
-        type: addDeviceDialogForm.type.value,
+        manufacturer: addBlasterDialogForm.manufacturer.value,
+        name: addBlasterDialogForm.name.value,
+        series: addBlasterDialogForm.series.value,
+        subseries: addBlasterDialogForm.subseries.value,
+        colorway: addBlasterDialogForm.colorway.value,
+        isModded: addBlasterDialogForm.is_modded.checked,
+        comment: addBlasterDialogForm.comment.value,
+        owner: addBlasterDialogForm.owner.value,
     };
-    const res = await fetch(`/dashboard/devices/add`, {
+    const res = await fetch(`/dashboard/blasters/add`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -37,22 +46,22 @@ addDeviceDialog.addEventListener('submit', async (e) => {
         body: JSON.stringify(body),
     });
     if (res.ok) {
-        closeDeviceAddDialog()
+        closeBlasterAddDialog()
         location.reload();
     } else {
-        alert('Speichern fehlgeschlagen.');
+        alert('Could not create new blaster - Please check Docker logs.');
         //location.reload();
     }
 });
 
-addDeviceCancelBtn.addEventListener('click', closeDeviceAddDialog);
+addBlasterCancelBtn.addEventListener('click', closeBlasterAddDialog);
 
 //---click out of form bounds closes it---
-addDeviceDialog.addEventListener('click', (e) => {
-    if (e.target === addDeviceDialog) closeDeviceAddDialog();
+addBlasterDialog.addEventListener('click', (e) => {
+    if (e.target === addBlasterDialog) closeBlasterAddDialog();
 });
 
 //---esc closes also---
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDeviceAddDialog();
+    if (e.key === 'Escape') closeBlasterAddDialog();
 });

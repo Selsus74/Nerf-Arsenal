@@ -1,0 +1,106 @@
+.blaster-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+
+    input,
+    select {
+        width: auto;
+        margin: 0;
+        padding: 0.5rem 0.75rem;
+        background: var(--surface);
+        color: var(--text);
+        border: 2px solid var(--border-surface);
+        border-radius: 8px;
+        font: inherit;
+    }
+
+    input {
+        flex: 1 1 14rem;
+    }
+}
+
+.blaster-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, max-content) 1fr;
+    gap: 0.5rem 2.5rem;
+    overflow-x: auto;
+}
+
+.blaster-head,
+.blaster-card {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid transparent;
+    border-radius: 12px;
+}
+
+.blaster-head {
+    padding-block: 0;
+
+    button {
+        width: auto;
+        margin: 0;
+        padding: 0.25rem 0;
+        background: none;
+        border: none;
+        color: var(--text);
+        font: inherit;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+
+        &[data-direction="asc"]::after {
+            content: " ▲";
+        }
+
+        &[data-direction="desc"]::after {
+            content: " ▼";
+        }
+    }
+}
+
+.blaster-card {
+    background: var(--surface);
+    border-color: var(--border-surface);
+    cursor: pointer;
+
+    &:hover {
+        border-color: var(--accent);
+    }
+}
+
+.blaster-empty {
+    grid-column: 1 / -1;
+    padding: 1rem;
+}
+
+/* needed because "display: grid" would override the hidden attribute */
+.blaster-card[hidden],
+.blaster-empty[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .blaster-list {
+        grid-template-columns: 1fr;
+    }
+
+    .blaster-head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .blaster-card {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+}

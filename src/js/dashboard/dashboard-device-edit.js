@@ -1,44 +1,44 @@
-/* src/js/dashboard-device-edit.js */
+/* src/js/dashboard-blaster-edit.js */
 /** @type {HTMLDialogElement} */
-const editDeviceDialog = document.getElementById('edit-device-dialog');
-const editDeviceForm = document.getElementById('edit-device-form');
-const editDeviceCancelBtn = document.getElementById('edit-device-cancel-btn');
-const editDeviceDeleteBtn = document.getElementById('edit-device-delete-btn');
-let activeDeviceId = null;
+const editBlasterDialog = document.getElementById('edit-blaster-dialog');
+const editBlasterForm = document.getElementById('edit-blaster-form');
+const editBlasterCancelBtn = document.getElementById('edit-blaster-cancel-btn');
+const editBlasterDeleteBtn = document.getElementById('edit-blaster-delete-btn');
+let activeBlasterId = null;
 
-document.getElementById('device-grid').addEventListener('click', (e) => {
-    const btn = e.target.closest('.btn-edit-device');
+document.getElementById('blaster-grid').addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn-edit-blaster');
     if (!btn) return;
-    const card = btn.closest('.device-card');
+    const card = btn.closest('.blaster-card');
     openEditDialog(card);
 });
 
 function openEditDialog(card) {
-    activeDeviceId = card.dataset.id;
-    editDeviceForm.name.value = card.dataset.name;
-    editDeviceForm.room.value = card.dataset.room;
-    editDeviceForm.type.value = card.dataset.type;
-    editDeviceDialog.showModal();
+    activeBlasterId = card.dataset.id;
+    editBlasterForm.name.value = card.dataset.name;
+    editBlasterForm.room.value = card.dataset.room;
+    editBlasterForm.type.value = card.dataset.type;
+    editBlasterDialog.showModal();
 }
 
 function closeEditDialog() {
-    editDeviceDialog.close();
-    activeDeviceId = null;
+    editBlasterDialog.close();
+    activeBlasterId = null;
 }
 
-editDeviceCancelBtn.addEventListener('click', closeEditDialog);
-editDeviceDialog.addEventListener('click', (e) => {
-    if (e.target === editDeviceDialog) closeEditDialog(); // Klick außerhalb schließt
+editBlasterCancelBtn.addEventListener('click', closeEditDialog);
+editBlasterDialog.addEventListener('click', (e) => {
+    if (e.target === editBlasterDialog) closeEditDialog(); // Klick außerhalb schließt
 });
 
-editDeviceForm.addEventListener('submit', async (e) => {
+editBlasterForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = {
-        name: editDeviceForm.name.value,
-        room: editDeviceForm.room.value,
-        type: editDeviceForm.type.value,
+        name: editBlasterForm.name.value,
+        room: editBlasterForm.room.value,
+        type: editBlasterForm.type.value,
     };
-    const res = await fetch(`/dashboard/devices/${activeDeviceId}`, {
+    const res = await fetch(`/dashboard/blasters/${activeBlasterId}`, {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json',
@@ -54,9 +54,9 @@ editDeviceForm.addEventListener('submit', async (e) => {
     }
 });
 
-editDeviceDeleteBtn.addEventListener('click', async () => {
+editBlasterDeleteBtn.addEventListener('click', async () => {
     if (!confirm('Gerät wirklich löschen?')) return;
-    const res = await fetch(`/dashboard/devices/${activeDeviceId}`, {
+    const res = await fetch(`/dashboard/blasters/${activeBlasterId}`, {
         method: 'DELETE',
         headers: {
             "X-Client-Id": window.__dashboardClientId?.() ?? ""

@@ -1,0 +1,54 @@
+<%
+const columns = [
+    ['manufacturer', 'Manufacturer'], ['series', 'Series'], ['subseries', 'Subseries'],
+    ['name', 'Name'], ['colorway', 'Colorway'], ['owner', 'Owner'],
+    ['isModded', 'Modded'], ['comment', 'Comment']
+];
+%>
+<div class="blaster-toolbar">
+    <input type="search" id="blaster-search" placeholder="Search blasters" aria-label="Search blasters">
+    <select id="blaster-search-field" aria-label="Search in">
+        <option value="">All fields</option>
+        <% columns.filter(([key]) => key !== 'isModded').forEach(([key, label]) => { %>
+            <option value="<%= key %>"><%= label %></option>
+        <% }) %>
+    </select>
+    <select data-filter="manufacturer" aria-label="Filter by manufacturer"><option value="">All manufacturers</option></select>
+    <select data-filter="series" aria-label="Filter by series"><option value="">All series</option></select>
+    <select data-filter="owner" aria-label="Filter by owner"><option value="">All owners</option></select>
+    <select data-filter="isModded" aria-label="Filter by modded">
+        <option value="">Modded and stock</option>
+        <option value="true">Modded only</option>
+        <option value="false">Stock only</option>
+    </select>
+</div>
+
+<ul class="blaster-list" id="blaster-grid">
+    <li class="blaster-head">
+        <% columns.forEach(([key, label]) => { %>
+            <button type="button" data-sort="<%= key %>"><%= label %></button>
+        <% }) %>
+    </li>
+
+    <% blasters.forEach(blaster => { %>
+        <li class="blaster-card"
+            data-id="<%= blaster.id %>"
+            data-name="<%= blaster.name %>"
+            data-manufacturer="<%= blaster.manufacturer %>"
+            data-series="<%= blaster.series %>"
+            data-subseries="<%= blaster.subseries %>"
+            data-colorway="<%= blaster.colorway %>"
+            data-is-modded="<%= blaster.isModded %>"
+            data-comment="<%= blaster.comment %>"
+            data-updated-at="<%= blaster.updatedAt.toISOString() %>"
+            data-owner="<%= blaster.owner %>">
+            <% columns.forEach(([key]) => { %>
+                <span><%= key === 'isModded' ? (blaster.isModded ? 'Yes' : 'No') : (blaster[key] || '-') %></span>
+            <% }) %>
+        </li>
+    <% }) %>
+
+    <li class="blaster-empty" <%= blasters.length ? 'hidden' : '' %>>
+        <%= blasters.length ? 'No blasters match your search' : 'Blasters are empty' %>
+    </li>
+</ul>

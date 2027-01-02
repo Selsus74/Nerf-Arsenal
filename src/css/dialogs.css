@@ -21,21 +21,21 @@ dialog {
 }
 
 
-/* device add dialog */
-.add-device-dialog-header {
+/* blaster add dialog */
+.add-blaster-dialog-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
 }
 
-#add-device-form label {
+#add-blaster-form label {
     display: block;
     margin-bottom: 12px;
     font-size: 14px;
 }
 
-#add-device-form input {
+#add-blaster-form input {
     width: 100%;
     padding: 8px;
     margin-top: 4px;
@@ -43,28 +43,28 @@ dialog {
 }
 
 
-/* device edit dialog */
-.edit-device-dialog-header {
+/* blaster edit dialog */
+.edit-blaster-dialog-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
 }
 
-#edit-device-form label {
+#edit-blaster-form label {
     display: block;
     margin-bottom: 12px;
     font-size: 14px;
 }
 
-#edit-device-form input {
+#edit-blaster-form input {
     width: 100%;
     padding: 8px;
     margin-top: 4px;
     box-sizing: border-box;
 }
 
-.delete-device-btn {
+.delete-blaster-btn {
     position: relative;
     width: 40px;
     height: 40px;
@@ -103,7 +103,7 @@ dialog {
     }
 }
 
-.delete-device-icon {
+.delete-blaster-icon {
     flex: 1;
     width: 75%;
     height: 75%;

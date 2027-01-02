@@ -45,110 +45,38 @@ export default async function webRoutes(fastify) {
 
 	//---dashboard get for dashboard view (prehandler redirects to /login on failure)---
 	fastify.get('/dashboard', { preHandler: getCurrentUser }, async (request, reply) => {
-		//const devices = await database.device.findMany({orderBy: { position: 'asc' }});
-		return reply.view('dashboard.ejs', { user: request.user });
+		const blasters = await database.orm.public.Blaster.all();
+		return reply.view('dashboard.ejs', { blasters, user: request.user });
 	});
 
-	//---dashboard add device endpoint---
-	fastify.post('/dashboard/devices/add', { preHandler: getCurrentUser }, async (request, reply) => {
+	//---dashboard add blaster endpoint---
+	fastify.post('/dashboard/blasters/add', { preHandler: getCurrentUser }, async (request, reply) => {
 		const excludeId = request.headers['x-client-id'] || null;
 
-  		const { name, room, type } = request.body;
+  		const { manufacturer, name, series, subseries, colorway, isModded, comment, owner } = request.body;
 
   		//---validate input---
-  		if (!name || !room || !type) {
-    		return reply.status(400).send({ error: 'Name, Raum und Typ sind erforderlich' });
+  		if (!manufacturer || !name) {
+    		return reply.status(400).send({ error: 'Name and Manufacturer of the Blaster are mandatory fields.' });
   		}
 
-  		//---get highest sorting position to add new device after---
-  		const lastDevice = await database.device.findFirst({
-    		orderBy: { position: 'desc' },
-    		select: { position: true }
-  		});
-
-  		const nextPosition = (lastDevice?.position ?? -1) + 1;
-
-  		//---finally add device---
-  		await database.device.create({
-    		data: {
-      			name: name.trim(),
-      			room: room.trim(),
-      			type: type.trim(),
-      			isEnabled: false,
-      			position: nextPosition
-    		}
-  		});
+  		//---finally add blaster---
+  		await database.orm.public.Blaster.create({
+    		name: name,
+    		manufacturer: manufacturer,
+    		series: series || undefined,
+			subseries: subseries || undefined,
+			colorway: colorway || undefined,
+			isModded: isModded,
+			comment: comment || undefined,
+			owner: owner || null
+		});
 
 		//---broadcast to all open dashboards---
 		manager.broadcastToDashboard({ "type": "updateDashboard" }, excludeId);
 
   		//---after adding device redirect to---
   		reply.redirect('/dashboard');
-	});
-
-	//---device reorder post endpoint (from dashboard)---
-	fastify.post('/dashboard/devices/reorder', { preHandler: getCurrentUser }, async (request, reply) => {
-		const excludeId = request.headers['x-client-id'] || null;
-
-  		const { order } = request.body;
-
-  		//---validating input---
-  		if (!Array.isArray(order) || order.length === 0) {
-    		return reply.status(400).send({ error: 'Ungültige Reihenfolge' });
-  		}
-
-  		const ids = order.map(id => Number(id));
-  		if (ids.some(id => !Number.isInteger(id))) {
-    		return reply.status(400).send({ error: 'Ungültige Device-IDs' });
-  		}
-
-  		//---validate ids---
-  		const existingDevices = await database.device.findMany({
-    		where: { id: { in: ids } },
-    		select: { id: true }
-  		});
-
-  		if (existingDevices.length !== ids.length) {
-    		return reply.status(400).send({ error: 'Ein oder mehrere Geräte existieren nicht' });
-  		}
-
-  		//---safe order---
-  		await database.$transaction(
-    		ids.map((id, index) =>
-      			database.device.update({
-        			where: { id },
-        			data: { position: index }
-      			})
-    		)
-  		);
-
-		//---broadcast to all open dashboards---
-		manager.broadcastToDashboard({ "type": "updateDashboard" }, excludeId);
-
-  		reply.send({ success: true });
-	});
-
-	//---device toggle post method endpoint---
-	fastify.post('/dashboard/devices/:id/toggle', { preHandler: getCurrentUser }, async (request, reply) => {
-		const excludeId = request.headers['x-client-id'] || null;
-
-		const id = Number(request.params.id);
-		const device = await database.device.findUnique({ where: { id } });
-		if (!device) {
-			reply.code(404);
-			return { detail: 'Device not found' };
-		}
-		const newState = !device.isEnabled;
-		await database.device.update({ where: { id }, data: { isEnabled: newState } });
-
-		manager.broadcastToEsp32({ type: 'command', device_id: id, value: newState });
-		manager.broadcastToApp({ type: 'state', device_id: id, isEnabled: newState });
-
-		//---broadcast to all open dashboards---
-		manager.broadcastToDashboard({ "type": "updateDashboard" }, excludeId);
-
-		//return reply.redirect('/dashboard');
-		return reply.code(204).send();
 	});
 
 	//---device update endpoint---
@@ -192,7 +120,7 @@ export default async function webRoutes(fastify) {
 	//---user creation endpoint---
 	fastify.post('/users/add', { preHandler: requireAdmin }, async (request, reply) => {
 		const excludeId = request.headers['x-client-id'] || null;
-		const { username, password, is_admin } = request.body ?? {};
+		const { username, password, isAdmin } = request.body ?? {};
 		const existing = await database.orm.public.User.where({ username }).first();
 		if (existing) {
 			const users = await database.orm.public.User
@@ -208,7 +136,7 @@ export default async function webRoutes(fastify) {
 		await database.orm.public.User.create({
     		username,
     		hashedPassword: await hashPassword(password),
-    		isAdmin: is_admin === true,
+    		isAdmin: isAdmin === true,
 		});
 
 		//---broadcast to users admin panel---

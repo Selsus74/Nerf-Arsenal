@@ -17,79 +17,70 @@
     <main class="container">
         <div class="page-header">
             <h1>Blaster</h1>
-                <button type="button" class="btn-add" id="add-device-btn" aria-label="Gerät hinzufügen">
+                <button type="button" class="btn-add" id="add-blaster-btn" aria-label="Add Blaster">
                     <span class="tooltip">Add Blaster</span>
-                    <svg class="add-device-icon"
+                    <svg class="add-blaster-icon"
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 640 640">
                         <path fill="currentColor" d="M192 32C209.7 32 224 46.3 224 64L224 160L352 160L352 64C352 46.3 366.3 32 384 32C401.7 32 416 46.3 416 64L416 160L480 160C497.7 160 512 174.3 512 192C512 209.7 497.7 224 480 224L480 272.7C381.4 280.8 304 363.4 304 464C304 491.3 309.7 517.3 320 540.9L320 544C320 561.7 305.7 576 288 576C270.3 576 256 561.7 256 544L256 477.3C165.2 462.1 96 383.1 96 288L96 224C78.3 224 64 209.7 64 192C64 174.3 78.3 160 96 160L160 160L160 64C160 46.3 174.3 32 192 32zM496 320C575.5 320 640 384.5 640 464C640 543.5 575.5 608 496 608C416.5 608 352 543.5 352 464C352 384.5 416.5 320 496 320zM512 400C512 391.2 504.8 384 496 384C487.2 384 480 391.2 480 400L480 448L432 448C423.2 448 416 455.2 416 464C416 472.8 423.2 480 432 480L480 480L480 528C480 536.8 487.2 544 496 544C504.8 544 512 536.8 512 528L512 480L560 480C568.8 480 576 472.8 576 464C576 455.2 568.8 448 560 448L512 448L512 400z"/>
                     </svg>
                 </button>
         </div>
-        <div class="grid" id="device-grid">
-            <% if (0 === 0) { %>
-                <p>Blasters are empty</p>
-            <% } else { %>
-                <% devices.forEach(device => { %>
-                    <div class="device-card"
-                        data-id="<%= device.id %>"
-                        data-name="<%= device.name %>"
-                        data-room="<%= device.room %>"
-                        data-type="<%= device.type %>"
-                        data-state="<%= device.isEnabled %>">
-                        <div class="device-card-header">
-                            <h3><%= device.name %></h3>
-                            <button type="button" class="btn-edit-device" aria-label="Gerät bearbeiten">
-                                <span class="tooltip">Gerät bearbeiten</span>
-                                <svg class="edit-device-icon"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 512 512">
-                                    <path fill="currentColor" d="M195.1 9.5C198.1-5.3 211.2-16 226.4-16l59.8 0c15.2 0 28.3 10.7 31.3 25.5L332 79.5c14.1 6 27.3 13.7 39.3 22.8l67.8-22.5c14.4-4.8 30.2 1.2 37.8 14.4l29.9 51.8c7.6 13.2 4.9 29.8-6.5 39.9L447 233.3c.9 7.4 1.3 15 1.3 22.7s-.5 15.3-1.3 22.7l53.4 47.5c11.4 10.1 14 26.8 6.5 39.9l-29.9 51.8c-7.6 13.1-23.4 19.2-37.8 14.4l-67.8-22.5c-12.1 9.1-25.3 16.7-39.3 22.8l-14.4 69.9c-3.1 14.9-16.2 25.5-31.3 25.5l-59.8 0c-15.2 0-28.3-10.7-31.3-25.5l-14.4-69.9c-14.1-6-27.2-13.7-39.3-22.8L73.5 432.3c-14.4 4.8-30.2-1.2-37.8-14.4L5.8 366.1c-7.6-13.2-4.9-29.8 6.5-39.9l53.4-47.5c-.9-7.4-1.3-15-1.3-22.7s.5-15.3 1.3-22.7L12.3 185.8c-11.4-10.1-14-26.8-6.5-39.9L35.7 94.1c7.6-13.2 23.4-19.2 37.8-14.4l67.8 22.5c12.1-9.1 25.3-16.7 39.3-22.8L195.1 9.5zM256.3 336a80 80 0 1 0 -.6-160 80 80 0 1 0 .6 160z"/>
-                                </svg>
-                            </button>
-                        </div>
-                        <label><%= device.room %> · <%= device.type %></label>
-                        <label class="enabled-header">Status:</label>
-                        <p class="is-enabled <%= device.isEnabled ? 'true' : 'false' %>" id="is-enabled"><%= device.isEnabled ? 'ON' : 'OFF' %></p>
-                        <button type="button" class="toggle-device-btn"><%= device.isEnabled ? 'Ausschalten' : 'Einschalten' %></button>
-                    </div>
-                <% }) %>
-            <% } %>
-        </div>
+        <%- include('partials/blaster-list', { blasters }) %>
     </main>
 
-    <!---dialog add device--->
-    <dialog id="add-device-dialog">
-        <div class="add-device-dialog-header">
-            <h2>Neues Gerät</h2>
+    <!---dialog add blaster--->
+    <dialog id="add-blaster-dialog">
+        <div class="add-blaster-dialog-header">
+            <h2>New Blaster</h2>
         </div>
-        <form id="add-device-form">
+        <form id="add-blaster-form">
+            <label>
+                Manufacturer
+                <input type="text" name="manufacturer" required>
+            </label>
             <label>
                 Name
                 <input type="text" name="name" required>
             </label>
             <label>
-                Raum
-                <input type="text" name="room" required>
+                Series
+                <input type="text" name="series">
             </label>
             <label>
-                Typ
-                <input type="text" name="type" required>
+                Subseries
+                <input type="text" name="subseries">
+            </label>
+            <label>
+                Colorway
+                <input type="text" name="colorway">
+            </label>
+            <label class="checkbox-row">
+                Blaster is modded?
+                <input id="new-blaster-is-modded" type="checkbox" name="is_modded">
+            </label>
+            <label>
+                Comment
+                <input type="text" name="comment">
+            </label>
+            <label>
+                Owner
+                <input type="text" name="owner" value="<%= user.username %>" <%= user.isAdmin ? '' : 'readonly' %>>
             </label>
             <div class="dialog-buttons">                     
-                <button type="submit" class="submit">Anlegen</button>
-                <button type="button" class="cancel" id="add-device-cancel-btn">Abbrechen</button>
+                <button type="submit" class="submit">Add</button>
+                <button type="button" class="cancel" id="add-blaster-cancel-btn">Cancel</button>
             </div>
         </form>
     </dialog>
 
-    <!---dialog for edit device--->  
-    <dialog id="edit-device-dialog">
-        <div class="edit-device-dialog-header">
+    <!---dialog for edit blaster--->  
+    <dialog id="edit-blaster-dialog">
+        <div class="edit-blaster-dialog-header">
             <h2>Gerät bearbeiten</h2>
-            <button type="button" id="edit-device-delete-btn" class="delete-device-btn" aria-label="Gerät löschen">
+            <button type="button" id="edit-blaster-delete-btn" class="delete-blaster-btn" aria-label="Gerät löschen">
                 <span class="tooltip">Gerät löschen</span>
-                <svg class="delete-device-icon"
+                <svg class="delete-blaster-icon"
                     xmlns="http://www.w3.org/2000/svg"
                     x="0px" y="0px"
                     viewBox="0 0 100 100">
@@ -98,7 +89,7 @@
                 </svg>
             </button>
         </div>
-        <form id="edit-device-form">
+        <form id="edit-blaster-form">
             <label>
                 Name
                 <input type="text" name="name" required>
@@ -113,7 +104,7 @@
             </label>
             <div class="dialog-buttons">
                 <button type="submit" class="submit">Speichern</button>
-                <button type="button" class="cancel" id="edit-device-cancel-btn">Abbrechen</button>                     
+                <button type="button" class="cancel" id="edit-blaster-cancel-btn">Abbrechen</button>                     
             </div>
         </form>
     </dialog>    

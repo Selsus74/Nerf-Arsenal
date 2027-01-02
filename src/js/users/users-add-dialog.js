@@ -27,7 +27,7 @@ addUserForm.addEventListener('submit', async (e) => {
     const body = {
         username: inputUsername.value,
         password: inputPassword.value,
-        is_admin: newUserIsAdmin.checked
+        isAdmin: newUserIsAdmin.checked
     };
     const res = await fetch('/users/add', {
         method: 'POST',
